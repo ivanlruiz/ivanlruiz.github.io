@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iván Leandro Ruiz · Unity / C# Developer</title>
+  <meta name="description" content="Portfolio of Iván Leandro Ruiz, Unity / C# developer from Buenos Aires. Lead developer of Acapella Master 2.0 on Steam.">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #12151d;
+      --line: #232838;
+      --text: #eef1f7;
+      --muted: #97a0b5;
+      --accent: #ffb547;
+      --accent2: #5cd6ff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      font-size: 17px;
+    }
+    a { color: var(--accent2); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+    /* language switch */
+    body.en [lang="es"], body.es [lang="en"] { display: none !important; }
+    .lang {
+      position: fixed; top: 14px; right: 14px; z-index: 10;
+      display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+      background: rgba(18, 21, 29, 0.9);
+    }
+    .lang button {
+      border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.85rem;
+      padding: 6px 12px; cursor: pointer;
+    }
+    body.en .lang [data-l="en"], body.es .lang [data-l="es"] { background: var(--accent); color: #1a1205; font-weight: 700; }
+
+    /* hero */
+    header { padding: 88px 0 48px; border-bottom: 1px solid var(--line); }
+    .kicker { color: var(--accent); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85rem; margin: 0 0 10px; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 16px; }
+    .lead { color: var(--muted); font-size: 1.15rem; max-width: 640px; margin: 0 0 28px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 999px; text-decoration: none;
+      border: 1px solid var(--line); color: var(--text); background: var(--panel); font-size: 0.95rem;
+    }
+    .btn.primary { background: var(--accent); color: #1a1205; border-color: var(--accent); font-weight: 700; }
+    .btn:hover { border-color: var(--accent2); }
+
+    section { padding: 56px 0 8px; }
+    h2 { font-size: 1.6rem; margin: 0 0 22px; }
+    h3 { margin: 0 0 6px; font-size: 1.3rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 14px; }
+
+    /* featured project */
+    .feature { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .feature img { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: cover; background: #1b1f2a; }
+    .feature .body { padding: 26px; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 24px; }
+    .stat { border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
+    .stat b { display: block; font-size: 1.5rem; color: var(--accent); }
+    .stat span { font-size: 0.85rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .item { border-left: 3px solid var(--accent2); padding: 4px 0 4px 14px; }
+    .item b { display: block; }
+    .item p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* cards */
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .card p { color: var(--muted); margin: 0 0 12px; }
+    .tag { display: inline-block; font-size: 0.75rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-bottom: 10px; }
+
+    .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 24px; }
+    .skills p { margin: 0; color: var(--muted); }
+    .skills b { color: var(--text); }
+
+    .timeline p { margin: 0 0 14px; }
+    .timeline b { color: var(--text); }
+    .timeline span { color: var(--muted); }
+
+    footer { margin-top: 56px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+
+    @media (max-width: 680px) {
+      header { padding-top: 72px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid, .cards, .skills { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="en">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="es">ES</button>
+    <button type="button" data-l="en">EN</button>
+  </div>
+
+  <header>
+    <div class="wrap">
+      <p class="kicker">Unity / C# Developer</p>
+      <h1>Iván Leandro Ruiz</h1>
+      <p class="lead" lang="en">I build games and the tools around them. Lead developer of the Acapella Master 2.0 update on Steam, with a focus on real-time audio, video and gameplay systems. Based in Buenos Aires (UTC−3), open to remote work.</p>
+      <p class="lead" lang="es">Hago juegos y las herramientas que los rodean. Desarrollador líder de la actualización 2.0 de Acapella Master en Steam, con foco en audio en tiempo real, video y sistemas de juego. Vivo en Buenos Aires (UTC−3) y busco trabajo remoto.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:ruizivanleandro@gmail.com">ruizivanleandro@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ivanlruiz/">LinkedIn</a>
+        <a class="btn" href="https://github.com/ivanlruiz/Apps">GitHub</a>
+        <a class="btn" href="https://store.steampowered.com/app/2767260/">Steam</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="acapella">
+      <h2 lang="en">Featured project</h2>
+      <h2 lang="es">Proyecto principal</h2>
+      <article class="feature">
+        <img src="https://cdn.akamai.steamstatic.com/steam/apps/2767260/header.jpg" alt="Acapella Master on Steam" width="920" height="430" loading="lazy">
+        <div class="body">
+          <h3>Acapella Master — <span lang="en">Lead Developer</span><span lang="es">Desarrollador líder</span></h3>
+          <p class="meta" lang="en">Unity 6 · C# · PC (Steam) · Remote, for Pablo Leban (creator of Idle Slayer) · Aug 2026 – present</p>
+          <p class="meta" lang="es">Unity 6 · C# · PC (Steam) · Remoto, para Pablo Leban (creador de Idle Slayer) · ago 2026 – actualidad</p>
+          <p lang="en">A music game where players record every note of a song with their webcam and mic, and the game builds a video of the whole performance. I joined after the 1.0 release to lead the 2.0 update, the biggest since launch, shipped in December 2026.</p>
+          <p lang="es">Un juego musical donde grabás cada nota de una canción con tu webcam y tu micrófono, y el juego arma un video de toda la interpretación. Me sumé después de la versión 1.0 para liderar la actualización 2.0, la más grande desde el lanzamiento, publicada en diciembre de 2026.</p>
+
+          <div class="stats">
+            <div class="stat"><b>85%</b><span lang="en">of commits (1,864)</span><span lang="es">de los commits (1.864)</span></div>
+            <div class="stat"><b>29</b><span lang="en">languages</span><span lang="es">idiomas</span></div>
+            <div class="stat"><b>30 ms</b><span lang="en">live pitch scoring</span><span lang="es">detección de afinación</span></div>
+            <div class="stat"><b>16</b><span lang="en">Steam achievements</span><span lang="es">logros de Steam</span></div>
+          </div>
+
+          <div class="grid">
+            <div class="item"><b lang="en">Song editor</b><b lang="es">Editor de canciones</b>
+              <p lang="en">Create songs or import any MIDI file: piano roll, 16 instruments and a per-part mix.</p>
+              <p lang="es">Creá canciones o importá cualquier MIDI: piano roll, 16 instrumentos y mezcla por parte.</p></div>
+            <div class="item"><b lang="en">Real-time audio</b><b lang="es">Audio en tiempo real</b>
+              <p lang="en">YIN pitch detection, automatic take trimming, noise removal and beatbox drum detection.</p>
+              <p lang="es">Detección de afinación con YIN, recorte automático de tomas, limpieza de ruido y detección de beatbox.</p></div>
+            <div class="item"><b lang="en">Video pipeline</b><b lang="es">Video</b>
+              <p lang="en">Custom recorder piped to ffmpeg, vertical exports and in-game upload to YouTube and TikTok.</p>
+              <p lang="es">Grabador propio con ffmpeg, exportación vertical y subida a YouTube y TikTok desde el juego.</p></div>
+            <div class="item"><b>Steamworks</b>
+              <p lang="en">Workshop sharing, achievements and an automated build-and-upload pipeline with steamcmd.</p>
+              <p lang="es">Workshop, logros y un pipeline automático que compila, prueba y sube builds con steamcmd.</p></div>
+            <div class="item"><b lang="en">Synth and MIDI</b><b lang="es">Sintetizador y MIDI</b>
+              <p lang="en">SoundFont synthesis (MeltySynth), MIDI keyboard input and a karaoke mode with lyrics.</p>
+              <p lang="es">Síntesis SoundFont (MeltySynth), teclado MIDI y modo karaoke con letras.</p></div>
+            <div class="item"><b lang="en">AI-assisted QA</b><b lang="es">Testing con IA</b>
+              <p lang="en">An agent mode where an AI plays the game with a virtual mic and camera, plus simulated testers.</p>
+              <p lang="es">Un modo donde una IA juega con micrófono y cámara virtuales, más testers simulados.</p></div>
+          </div>
+          <p style="margin-top:22px"><a class="btn" href="https://store.steampowered.com/app/2767260/"><span lang="en">See it on Steam</span><span lang="es">Ver en Steam</span></a></p>
+        </div>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2 lang="en">Other projects</h2>
+      <h2 lang="es">Otros proyectos</h2>
+      <div class="cards">
+        <article class="card">
+          <span class="tag" lang="en">In development · Android</span><span class="tag" lang="es">En desarrollo · Android</span>
+          <h3>ShowBies</h3>
+          <p lang="en">A 3D twin-stick zombie shooter for mobile, made in Unity/C#. Includes a Daily Run: one identical run per day for every player, with waves, a boss and one of 14 rule-changing modifiers.</p>
+          <p lang="es">Un shooter de zombis 3D twin-stick para celular, hecho en Unity/C#. Tiene un Daily Run: una partida igual por día para todos los jugadores, con oleadas, un jefe y uno de 14 modificadores de reglas.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.ivanruiz.showbies">Google Play</a>
+        </article>
+        <article class="card">
+          <span class="tag" lang="en">Music</span><span class="tag" lang="es">Música</span>
+          <h3 lang="en">Game music</h3><h3 lang="es">Música para juegos</h3>
+          <p lang="en">I'm a musician and composer, and I've written original music for indie games. That background shapes how I build audio systems.</p>
+          <p lang="es">Soy músico y compositor, y compuse música original para juegos indie. Esa base influye en cómo programo los sistemas de audio.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 lang="en">Skills</h2>
+      <h2 lang="es">Habilidades</h2>
+      <div class="skills">
+        <p><b lang="en">Engine and languages:</b><b lang="es">Motor y lenguajes:</b> Unity 6, C#, UGUI, UniTask, C++, SQL, Python</p>
+        <p><b lang="en">Platforms:</b><b lang="es">Plataformas:</b> Steamworks, Steam Workshop, steamcmd, Google Play</p>
+        <p><b>Audio:</b> <span lang="en">real-time processing (YIN), MIDI, SoundFont synthesis, ffmpeg, FL Studio</span><span lang="es">procesamiento en tiempo real (YIN), MIDI, síntesis SoundFont, ffmpeg, FL Studio</span></p>
+        <p><b lang="en">Tools:</b><b lang="es">Herramientas:</b> Git, Blender, Claude Code, OAuth 2.0 / PKCE, YouTube and TikTok APIs, Cloudflare Workers</p>
+      </div>
+    </section>
+
+    <section id="background">
+      <h2 lang="en">Background</h2>
+      <h2 lang="es">Formación y experiencia</h2>
+      <div class="timeline">
+        <p lang="en"><b>IT Support Technician</b> <span>· Freelance (2020 – present) and Universidad Abierta Interamericana (2023 – 2024)</span></p>
+        <p lang="es"><b>Técnico de soporte IT</b> <span>· Freelance (2020 – actualidad) y Universidad Abierta Interamericana (2023 – 2024)</span></p>
+        <p lang="en"><b>Game Production and Development</b> <span>· Universidad Abierta Interamericana, 2022 – 2024 (not completed)</span></p>
+        <p lang="es"><b>Lic. en Producción y Desarrollo de Videojuegos</b> <span>· Universidad Abierta Interamericana, 2022 – 2024 (incompleta)</span></p>
+        <p lang="en"><b>Electronics Technician</b> <span>· Escuela Técnica Raggio, 2016 – 2021</span></p>
+        <p lang="es"><b>Técnico electrónico</b> <span>· Escuela Técnica Raggio, 2016 – 2021</span></p>
+        <p lang="en"><b>Languages:</b> <span>Spanish (native), English (upper-intermediate written, intermediate spoken)</span></p>
+        <p lang="es"><b>Idiomas:</b> <span>español (nativo), inglés (escrito intermedio-alto, oral intermedio)</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p lang="en">Want to work together? Write to <a href="mailto:ruizivanleandro@gmail.com">ruizivanleandro@gmail.com</a>.</p>
+      <p lang="es">¿Querés que trabajemos juntos? Escribime a <a href="mailto:ruizivanleandro@gmail.com">ruizivanleandro@gmail.com</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var body = document.body;
+      function setLang(l) {
+        body.classList.remove('es', 'en');
+        body.classList.add(l);
+        document.documentElement.lang = l;
+      }
+      var params = new URLSearchParams(location.search);
+      var start = params.get('lang') || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+      setLang(start === 'es' ? 'es' : 'en');
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-l')); });
+      });
+    })();
+  </script>
+</body>
+</html>
