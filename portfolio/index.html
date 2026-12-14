@@ -126,7 +126,7 @@
 
     .feature { border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); }
     .feature .shot { padding: 14px 14px 0; }
-    .feature img { display: block; width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 18px; background: rgba(165, 180, 252, 0.12); }
+    .feature img { display: block; width: 100%; height: auto; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 18px; background: rgba(165, 180, 252, 0.12); }
     .feature .body { padding: 32px 34px 36px; }
     .feature-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
     .feature-head h3 { font-size: 1.8rem; margin-bottom: 4px; }
@@ -240,7 +240,7 @@
       <h2 lang="en">Featured project</h2>
       <h2 lang="es">Proyecto principal</h2>
       <article class="feature glass">
-        <div class="shot"><img src="https://cdn.akamai.steamstatic.com/steam/apps/2767260/header.jpg" alt="Acapella Master on Steam" width="920" height="430" loading="lazy"></div>
+        <div class="shot"><picture><source srcset="acapella-portada.webp" type="image/webp"><img src="acapella-portada.jpg" alt="Acapella Master" width="1840" height="860" loading="lazy"></picture></div>
         <div class="body">
           <div class="feature-head">
             <div>
